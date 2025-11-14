@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin: Add Challenge</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm mb-4">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-success" href="index.html">Microactions Timeline Admin</a>
+    </div>
+  </nav>
+  <div class="container" style="max-width:600px;">
+    <div class="card p-4 mb-4">
+      <h3 class="text-success fw-bold mb-3">Add New Challenge</h3>
+      <form id="challengeForm">
+        <div class="mb-3">
+          <label for="titleInput" class="form-label">Challenge Title</label>
+          <input type="text" class="form-control" id="titleInput" required>
+        </div>
+        <div class="mb-3">
+          <label for="descInput" class="form-label">Description</label>
+          <textarea class="form-control" rows="3" id="descInput" required></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="timelineInput" class="form-label">Timeline/Duration</label>
+          <input type="text" class="form-control" id="timelineInput" placeholder="E.g. 1 week, March 2024" required>
+        </div>
+        <div class="mb-3">
+          <label for="pointsInput" class="form-label">Points Earned</label>
+          <input type="number" class="form-control" id="pointsInput" min="1" required>
+        </div>
+        <button type="submit" class="btn btn-success w-100">Add Challenge</button>
+      </form>
+    </div>
+    <div id="resultMsg"></div>
+    <h4 class="mt-5 text-success">Existing Challenges</h4>
+    <ul class="list-group" id="existingChallenges"></ul>
+  </div>
+
+  <footer class="bg-white text-center py-3 shadow-sm mt-5">
+    © <script>document.write(new Date().getFullYear());</script> Microactions Timeline
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="admin-challenges.js"></script>
+</body>
+</html>

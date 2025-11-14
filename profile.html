@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Microactions Timeline - Profile</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/> 
+
+  <!-- Custom CSS -->
+  <link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-success" href="index.html">Microactions Timeline</a>
+      <div class="ms-auto d-flex gap-2">
+        <a href="dashboard.html" class="nav-link text-success">Dashboard</a>
+        <a href="community.html" class="nav-link text-success">Community</a>
+        <a href="challenges.html" class="nav-link text-success">Challenges</a>
+        <a href="profile.html" class="btn btn-success">Profile</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Profile Content -->
+  <div class="container mt-4 profile-container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card p-4 text-center">
+          <!-- Rectangular avatar with curved corners -->
+          <img id="profileAvatar"
+               src="https://www.pngarts.com/files/10/Default-Profile-Picture-PNG-Download-Image.png"  alt="Avatar"
+               class="mb-3"
+               style="width:400px; height:420px; border-radius:15px; object-fit:cover;" />
+
+          <h3 id="profileName" class="fw-bold">Eco Hero 🌱</h3>
+          <p id="profileEmail">Email: Not provided</p>
+          <p id="profileJoined">Joined: Unknown</p>
+
+          <button id="editProfileBtn" class="btn btn-outline-success mt-3">Edit Profile</button>
+          <button id="logoutBtn" class="btn btn-outline-danger mt-2">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white text-center py-3 shadow-sm mt-5">
+    © <script>document.write(new Date().getFullYear());</script> Microactions Timeline
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>

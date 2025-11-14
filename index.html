@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microactions Timeline - Home</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  
+  <!-- Custom CSS -->
+  <link href="style.css" rel="stylesheet" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-success" href="#">Microactions Timeline</a>
+      <div class="ms-auto">
+        <a href="auth.html" class="btn btn-success me-2">Login</a>
+        <a href="auth.html" class="btn btn-outline-success">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Spline 3D -->
+  <section class="hero position-relative">
+  
+    <div class="hero-text container text-center">
+      <h1>Small Actions, Big Impact</h1>
+      <p>Join the movement. Track your eco-friendly habits, take part in challenges, and see your collective impact with youth across the globe.</p>
+      <div class="mt-4">
+        <button class="btn btn-lg btn-success me-3" id="getStartedBtn">Get Started</button>
+        <button class="btn btn-lg btn-outline-success" id="learnMoreBtn">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h2 class="text-center text-success fw-bold mb-5">Why Microactions?</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="feature-card">
+            <h4 class="text-success">Track</h4>
+            <p>Log your daily eco-actions and watch your personal impact grow.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <h4 class="text-success">Compete</h4>
+            <p>Join exciting sustainability challenges with peers.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="feature-card">
+            <h4 class="text-success">Connect</h4>
+            <p>Engage with a youth community that cares about the planet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-3 bg-white border-top">
+    © <script>document.write(new Date().getFullYear());</script> Microactions Timeline | Built with love for the planet
+  </footer>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+
+  <!-- Custom JS -->
+  <script src="index.js"></script>
+</body>
+</html>

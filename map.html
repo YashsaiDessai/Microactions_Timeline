@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recycling Centers</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://unpkg.com/maplibre-gl@3.6.1/dist/maplibre-gl.css" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url('center.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center top;
+      background-attachment: fixed;
+      padding: 0;
+      min-height: 100vh;
+    }
+    header {
+      background-color: #2e7d32;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .content {
+      padding: 40px 30px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #000;
+    }
+    input[type="text"] {
+      width: 260px;
+      padding: 10px;
+      font-size: 16px;
+      margin-right: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #results {
+      margin-top: 30px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 8px;
+      max-width: 500px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    /* Map container */
+    #map {
+      width: 100%;
+      height: 350px;
+      max-width: 600px;
+      margin-top: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.12);
+      display: none; /* Hidden by default, show only when map loads */
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Waste Management Portal</h1>
+    <nav>
+      <a href="login.html">Login</a>
+      <a href="home.html">Home</a>
+      <a href="pickup.html">Waste Pickup</a>
+      <a href="center.html">Centers</a>
+      <a href="about.html">About Us</a>
+    </nav>
+  </header>
+
+  <div class="content">
+    <h2>Find Nearby Waste Management & Recycling Centers</h2>
+    <input type="text" id="stateInput" placeholder="Enter your state name">
+    <input type="text" id="areaInput" placeholder="Enter your area name">
+    <button onclick="searchCenters()" id="searchBtn">Search</button>
+
+    <div id="results">
+      Nearby centers will appear here..
+    </div>
+    <!-- Map section added below results -->
+    <div id="map"></div>
+  </div>
+
+  <!-- Maplibre GL JS loader -->
+  <script src="https://unpkg.com/maplibre-gl@3.6.1/dist/maplibre-gl.js"></script>
+  <!-- Core JS logic for map and search -->
+  <script>
+    // Replace with your own MapTiler API key
+    const apiKey = "OraJntZ05UyOccA7L6E4";
+
+    async function getCoordinates(location) {
+      try {
+        const response = await fetch(
+          `https://api.maptiler.com/geocoding/${encodeURIComponent(location)}.json?key=${apiKey}`
+        );
+        const data = await response.json();
+        if (data.features && data.features.length > 0) {
+          return data.features[0].geometry.coordinates; // [lng, lat]
+        }
+      } catch (err) {
+        console.error("Geocoding error:", err);
+      }
+      return [77.5946, 12.9716]; // Default fallback (Bangalore)
+    }
+
+    // Basic center search logic (dummy)
+    async function searchCenters() {
+      const state = document.getElementById("stateInput").value.trim();
+      const area = document.getElementById("areaInput").value.trim();
+      const query = [area, state].filter(Boolean).join(', ');
+
+      // Show loading state
+      document.getElementById("results").innerText = "Searching for recycling centers...";
+      document.getElementById("map").style.display = "none";
+
+      // Simulate listing fetch and compose location string
+      let locationName;
+      if (query) {
+        locationName = query;
+        document.getElementById("results").innerText = `Showing results for: ${query}`;
+      } else {
+        document.getElementById("results").innerText = "Please enter your area and/or state.";
+        return;
+      }
+
+      // Get coordinates for map
+      const [lng, lat] = await getCoordinates(locationName);
+
+      // Make or move the map
+      showMap(lng, lat, locationName);
+    }
+
+    let mapInstance = null;
+    function showMap(lng, lat, locationName) {
+      const mapDiv = document.getElementById("map");
+      mapDiv.style.display = "block";
+      // Remove previous map instance contents (if re-searching)
+      mapDiv.innerHTML = "";
+
+      // Initialize map
+      mapInstance = new maplibregl.Map({
+        container: "map",
+        style: `https://api.maptiler.com/maps/streets/style.json?key=${apiKey}`,
+        center: [lng, lat],
+        zoom: 12
+      });
+
+      mapInstance.addControl(new maplibregl.NavigationControl());
+
+      new maplibregl.Marker({ color: "#e63946" })
+        .setLngLat([lng, lat])
+        .setPopup(new maplibregl.Popup({ offset: 25 }).setText(`📍 ${locationName}`))
+        .addTo(mapInstance);
+
+      mapInstance.addControl(
+        new maplibregl.GeolocateControl({
+          positionOptions: { enableHighAccuracy: true },
+          trackUserLocation: true,
+          showAccuracyCircle: false
+        })
+      );
+
+      setTimeout(() => mapInstance.resize(), 600);
+    }
+  </script>
+</body>
+</html>
